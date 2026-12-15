@@ -54,17 +54,17 @@ export default function ServerCard({ now, serverInfo, showLatency }: { now: numb
       onClick={cardClick}
     >
       <section
-        className={cn("flex w-full items-center justify-center gap-2 lg:w-auto lg:justify-start", {
+        className={cn("flex w-full flex-col items-center gap-0.5 lg:w-auto lg:items-start", {
           "lg:w-40": !fixedTopServerName,
         })}
-        style={{ gridTemplateColumns: "auto auto 1fr" }}
       >
+        <div className="flex items-center gap-2">
         <span className="h-2 w-2 shrink-0 rounded-full bg-green-500 self-start mt-1"></span>
         <div className={cn("flex items-center justify-center self-start mt-0.5", showFlag ? "min-w-[17px]" : "min-w-0")}>
           {showFlag ? <ServerFlag country_code={country_code} /> : null}
         </div>
-        <div className="relative flex flex-col">
           <p className={cn("break-normal font-bold tracking-tight", showFlag ? "text-xs " : "text-sm")}>{name}</p>
+        </div>
           <div
             className={cn("block", {
               "lg:hidden": fixedTopServerName,
@@ -72,7 +72,6 @@ export default function ServerCard({ now, serverInfo, showLatency }: { now: numb
           >
             {parsedData?.billingDataMod && <BillingInfo parsedData={parsedData} />}
           </div>
-        </div>
       </section>
       <div className="flex flex-col lg:items-start items-center gap-2">
         <section
@@ -167,17 +166,17 @@ export default function ServerCard({ now, serverInfo, showLatency }: { now: numb
       onClick={cardClick}
     >
       <section
-        className={cn("flex w-full items-center justify-center gap-2 lg:w-auto lg:justify-start", {
+        className={cn("flex w-full flex-col items-center gap-0.5 lg:w-auto lg:items-start", {
           "lg:w-40": !fixedTopServerName,
         })}
-        style={{ gridTemplateColumns: "auto auto 1fr" }}
       >
+        <div className="flex items-center gap-2">
         <span className="h-2 w-2 shrink-0 rounded-full bg-red-500 self-start mt-1"></span>
         <div className={cn("flex items-center justify-center self-start mt-0.5", showFlag ? "min-w-[17px]" : "min-w-0")}>
           {showFlag ? <ServerFlag country_code={country_code} /> : null}
         </div>
-        <div className="relative flex flex-col">
           <p className={cn("break-normal font-bold tracking-tight max-w-[108px]", showFlag ? "text-xs" : "text-sm")}>{name}</p>
+        </div>
           <div
             className={cn("block", {
               "lg:hidden": fixedTopServerName,
@@ -185,7 +184,6 @@ export default function ServerCard({ now, serverInfo, showLatency }: { now: numb
           >
             {parsedData?.billingDataMod && <BillingInfo parsedData={parsedData} />}
           </div>
-        </div>
       </section>
       <div
         className={cn("flex items-center gap-2 lg:hidden", {
