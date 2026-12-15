@@ -32,7 +32,7 @@ export default function Servers() {
   const { status } = useStatus()
   const [showServices, setShowServices] = useState<string>("0")
   const [inline, setInline] = useState<string>("0")
-  const [showLatency, setShowLatency] = useState<string>(() => localStorage.getItem("kl-strips-enabled") === "1" ? "1" : "0")
+  const [showLatency, setShowLatency] = useState<string>(() => localStorage.getItem("kl-strips-enabled") === "0" ? "0" : "1")
   const containerRef = useRef<HTMLDivElement>(null)
   const [settingsOpen, setSettingsOpen] = useState<boolean>(false)
   const [currentGroup, setCurrentGroup] = useState<string>("All")
