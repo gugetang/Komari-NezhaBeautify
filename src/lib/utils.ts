@@ -585,8 +585,8 @@ function parseTrafficResetDay(value: unknown): number | undefined {
 function resolveTrafficResetDay(server: any): number | undefined {
   const tagResetDay = parseTagMetadata(typeof server?.tags === "string" ? server.tags : "").trafficResetDay
   if (tagResetDay) return tagResetDay
-
-
+  const expired = server?.expired_at ? new Date(server.expired_at) : null
+  if (expired && !Number.isNaN(expired.getTime())) return expired.getDate()
   return undefined
 }
 
