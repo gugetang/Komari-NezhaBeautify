@@ -87,7 +87,7 @@ function latencyColor(ms: number | null): string {
 
 function lossColor(p: number | null): string {
   if (p == null) return "#d4d4d4"
-  if (p <= 0) return "#14b8a6"
+  if (p <= 0) return "#22c55e"
   if (p < 5) return "#84cc16"
   if (p < 20) return "#eab308"
   return "#ef4444"

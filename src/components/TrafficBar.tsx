@@ -37,7 +37,10 @@ function getTypeLabel(type: string): string {
 }
 
 function getColor(percent: number): string {
-  return `hsl(${(100 - percent) * 1.4}, 70%, 50%)`
+  if (percent < 50) return "#22c55e"
+  if (percent < 75) return "#84cc16"
+  if (percent < 90) return "#ef4444"
+  return "#991b1b"
 }
 
 export default function TrafficBar({ used, limit, resetDay, limitType }: TrafficBarProps) {
