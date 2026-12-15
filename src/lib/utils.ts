@@ -390,43 +390,16 @@ function isFollowBackendCurrency(value?: unknown): boolean {
   )
 }
 
-function parseBillingCurrencyOverrides(value: unknown): Record<string, unknown> {
-  if (!value) return {}
-  if (typeof value === "object" && !Array.isArray(value)) return value as Record<string, unknown>
-  if (typeof value !== "string" || !value.trim()) return {}
-
-  try {
-    const parsed = JSON.parse(value)
-    return parsed && typeof parsed === "object" && !Array.isArray(parsed) ? parsed : {}
-  } catch {
-    return {}
-  }
-}
 
 export function resolveThemeBillingCurrency(server: any, existingCurrency?: string): string {
   const win = typeof window === "undefined" ? {} : (window as unknown as Record<string, unknown>) || {}
 
-  // 优先级:主题面板 JSON 覆盖 > tags 内嵌 <CURRENCY> > 主题默认货币 > Komari 后端 currency 字段
-  // 1) 主题面板 ServerBillingCurrencyOverrides JSON
-  const overrides = parseBillingCurrencyOverrides(win.ServerBillingCurrencyOverrides)
-  const overrideKeys = [server?.uuid, server?.name, server?.id, server?.uuid ? String(uuidToNumber(String(server.uuid))) : ""]
-    .filter(Boolean)
-    .map(String)
-
-  for (const key of overrideKeys) {
-    if (Object.prototype.hasOwnProperty.call(overrides, key)) {
-      const override = overrides[key]
-      return isFollowBackendCurrency(override)
-        ? readTagCurrency(server) || normalizeBillingCurrency(server?.currency) || normalizeBillingCurrency(existingCurrency)
-        : normalizeBillingCurrency(override)
-    }
-  }
-
-  // 2) tags 内嵌 <CURRENCY> 元标签——比 JSON 配置易维护,贴近数据
+  // 优先级: tags 内嵌 <CURRENCY> > 主题默认货币 > Komari 后端 currency 字段
+  // 1) tags 内嵌 <CURRENCY> 元标签——比 JSON 配置易维护,贴近数据
   const tagCurrency = readTagCurrency(server)
   if (tagCurrency) return tagCurrency
 
-  // 3) 主题默认货币
+  // 2) 主题默认货币
   const defaultCurrency = win.DefaultBillingCurrency
   if (!isFollowBackendCurrency(defaultCurrency)) {
     return normalizeBillingCurrency(defaultCurrency)
@@ -601,18 +574,6 @@ function sanitizeTags(tags: string): string {
   return parseTagMetadata(tags).text
 }
 
-function parseJsonObject(value: unknown): Record<string, unknown> {
-  if (!value) return {}
-  if (typeof value === "object" && !Array.isArray(value)) return value as Record<string, unknown>
-  if (typeof value !== "string" || !value.trim()) return {}
-
-  try {
-    const parsed = JSON.parse(value)
-    return parsed && typeof parsed === "object" && !Array.isArray(parsed) ? parsed : {}
-  } catch {
-    return {}
-  }
-}
 
 function parseTrafficResetDay(value: unknown): number | undefined {
   if (value === null || value === undefined || value === "") return undefined
@@ -625,18 +586,6 @@ function resolveTrafficResetDay(server: any): number | undefined {
   const tagResetDay = parseTagMetadata(typeof server?.tags === "string" ? server.tags : "").trafficResetDay
   if (tagResetDay) return tagResetDay
 
-  const win = typeof window === "undefined" ? {} : (window as unknown as Record<string, unknown>) || {}
-  const overrides = parseJsonObject(win.TrafficResetDayOverrides)
-  const overrideKeys = [server?.uuid, server?.name, server?.id, server?.uuid ? String(uuidToNumber(String(server.uuid))) : ""]
-    .filter(Boolean)
-    .map(String)
-
-  for (const key of overrideKeys) {
-    if (Object.prototype.hasOwnProperty.call(overrides, key)) {
-      const override = parseTrafficResetDay(overrides[key])
-      if (override) return override
-    }
-  }
 
   return undefined
 }

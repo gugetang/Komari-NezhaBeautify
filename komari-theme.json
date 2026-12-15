@@ -193,13 +193,6 @@
                 "help": "人民币金额前缀。¥ 视觉简洁，适合部署里大部分是人民币、少数是日元的场景（日元会自动加 JPY 文字消歧义）。日元为主的部署可切到 CNY 文字。"
             },
             {
-                "key": "ServerBillingCurrencyOverrides",
-                "name": "服务器货币覆盖",
-                "type": "input",
-                "default": "",
-                "help": "JSON对象，按服务器UUID、卡片ID或名称指定货币，例如 {\"Tokyo\":\"JPY\",\"spartanhost\":\"USD\"}。【更推荐】直接在 Komari 后端服务器的 tags 字段里加 <JPY>/<USD>/<CNY> 等元标签，例如把 KDDI 的 tags 改成 \"Tokyonline; KDDI; <JPY>\"，主题会自动识别且不在前端显示该标签。优先级：本JSON > tags元标签 > 默认账单货币 > 后端currency字段。"
-            },
-            {
                 "name": "流量进度条设置",
                 "type": "title"
             },
@@ -223,13 +216,6 @@
                 "type": "switch",
                 "default": true,
                 "help": "在流量进度条右上角显示计费模式（双向/单向等）。"
-            },
-            {
-                "key": "TrafficResetDayOverrides",
-                "name": "流量重置日覆盖",
-                "type": "input",
-                "default": "",
-                "help": "JSON对象，按服务器UUID、卡片ID或名称指定每月流量重置日，例如 {\"Tokyo\":1,\"server-uuid\":15}。更推荐直接在 Komari 节点 tags 里加 <TRD:1> 这类元标签；tags 优先级最高，本配置作为兜底。都没有时显示 N/A。"
             }
         ]
     }
