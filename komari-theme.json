@@ -178,7 +178,7 @@
                 "name": "分组管理",
                 "type": "switch",
                 "default": true,
-                "help": "group 用 ; 分隔属多组，顺序见分组显示顺序。"
+                "help": "节点 group 框填 A;B;C 同时进三组，顺序见分组显示顺序。"
             },
             {
                 "key": "HideIPv4IPv6Tag",
