@@ -160,7 +160,7 @@
             },
             {
                 "key": "ShowDateProgress",
-                "name": "显示日期进度",
+                "name": "显示剩余天数进度条",
                 "type": "switch",
                 "default": true,
                 "help": "开启后在服务器名称下方显示剩余天数进度条。"
