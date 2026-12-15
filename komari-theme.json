@@ -114,8 +114,8 @@
                 "key": "ShowAssetCard",
                 "name": "显示资产卡片",
                 "type": "switch",
-                "default": false,
-                "help": "开启后显示右上角资产统计浮窗，账单金额会使用默认货币和服务器货币覆盖配置。"
+                "default": true,
+                "help": "开启后显示资产统计浮窗。"
             },
             {
                 "key": "AssetCardColor",
@@ -127,11 +127,11 @@
             },
             {
                 "key": "AssetCardDefaultCurrency",
-                "name": "资产卡片默认币种",
+                "name": "资产卡片默认货币",
                 "type": "select",
-                "options": "CNY,USD,HKD,EUR,GBP,JPY",
+                "options": "CNY,USD,EUR,GBP,JPY",
                 "default": "CNY",
-                "help": "资产卡片汇总金额的默认显示币种，访客仍可在资产卡片内临时切换。"
+                "help": "资产统计的默认显示货币。"
             },
             {
                 "key": "ForcePeakCutEnabled",

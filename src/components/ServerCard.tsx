@@ -130,7 +130,7 @@ export default function ServerCard({ now, serverInfo, showLatency }: { now: numb
             </div>
           </div>
         </section>
-        {traffic_limit > 0 && (window as unknown as Record<string, unknown>).ShowTrafficBar !== false && (
+        {traffic_limit > 0 && ![false, "false", 0].includes((window as unknown as Record<string, unknown>).ShowTrafficBar as never) && (
           <TrafficBar
             used={calcTrafficUsed(net_out_transfer, net_in_transfer, traffic_limit_type)}
             limit={traffic_limit}

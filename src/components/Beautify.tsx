@@ -15,7 +15,7 @@ export default function Beautify() {
     const popupColors: Record<string, string> = { blue: "#2563eb", green: "#16a34a", purple: "#9333ea", pink: "#db2777", orange: "#ea580c", red: "#dc2626", cyan: "#0891b2", amber: "#d97706" }
     const popupColor = popupColors[String(w.VisitorPopupColor || "blue")] || popupColors.blue
     const assetColor = popupColors[String(w.AssetCardColor || "blue")] || popupColors.blue
-    style.textContent = STYLE + `\n.welcome-bubble { border-color: ${popupColor} !important; }\n.welcome-bubble .bubble-title { color: ${popupColor} !important; }\n.finance-widget { border-color: ${assetColor} !important; }\n${w.ShowAssetCard ? "" : "#finance-ball, .finance-widget { display: none !important; }"}\n`
+    style.textContent = STYLE + `\n.welcome-bubble { border-color: ${popupColor} !important; }\n.welcome-bubble .bubble-title { color: ${popupColor} !important; }\n.finance-widget { border-color: ${assetColor} !important; }\n${w.ShowAssetCard === false ? "#finance-ball, .finance-widget { display: none !important; }" : ""}\n`
     document.head.appendChild(style)
     const div = document.createElement("div")
     div.innerHTML = BODY
