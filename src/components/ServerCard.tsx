@@ -54,7 +54,7 @@ export default function ServerCard({ now, serverInfo, showLatency }: { now: numb
       onClick={cardClick}
     >
       <section
-        className={cn("grid items-center gap-2", {
+        className={cn("grid items-center gap-1", {
           "lg:w-40": !fixedTopServerName,
         })}
         style={{ gridTemplateColumns: "auto auto 1fr" }}
@@ -167,7 +167,7 @@ export default function ServerCard({ now, serverInfo, showLatency }: { now: numb
       onClick={cardClick}
     >
       <section
-        className={cn("grid items-center gap-2", {
+        className={cn("grid items-center gap-1", {
           "lg:w-40": !fixedTopServerName,
         })}
         style={{ gridTemplateColumns: "auto auto 1fr" }}
