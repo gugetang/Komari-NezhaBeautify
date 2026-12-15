@@ -1,91 +1,29 @@
-# nezha-BITJEBE
+# Komari-NezhaBeautify
 
-基于 [nezha-dash-v1](https://github.com/Akizon77/nezha-dash-v1) 二次开发的 [Komari Monitor](https://github.com/komari-monitor/komari) 自定义主题。
+Komari Monitor 自定义主题：Nezha 风格界面 + 流量条 + 延迟/丢包条 + 美化组件。
 
-## 功能特性
+作者：Alilang
 
-### 流量进度条
-- 服务器卡片内置流量使用进度条（无需外部脚本）
-- 支持所有流量计算模式：`sum`（双向）、`max`、`min`、`up`、`down`
-- 基于使用百分比的 HSL 渐变色（绿 -> 黄 -> 红）
-- 轮播显示：使用百分比、重置倒计时、计费类型
-- 通过服务器 ID 精确匹配（避免重名导致的匹配问题）
+## 功能
 
-### 增强标签系统
-- 支持以 `;` 分隔多个标签（匹配 Komari 后端格式）
-- 颜色标签：在标签后追加 `<颜色>` 指定颜色，例如 `So-net<red>;CDN<blue>`
-- 支持所有 [Radix UI 颜色](https://www.radix-ui.com/themes/docs/theme/color)：Gray、Gold、Red、Blue、Green、Purple、Teal、Sky 等
-- 自动分配颜色：未指定颜色的标签会根据文本哈希自动分配视觉上区分度高的颜色
+- 服务器卡片 / 行内卡片两种布局，工具栏一键切换
+- 流量进度条：已用/总量、百分比与重置倒计时轮换，绿→橙→红渐变
+- 延迟/丢包条：每地区一行，名称在「延迟」同行前面，延迟与丢包左右等分，3px 渐变线，24 小时分桶；工具栏信号按钮开关，默认关，记住选择
+- 3D 地球：工具栏地图按钮打开，服务器国旗标记、连接弧线、当前位置标记
+- 欢迎气泡：访客位置、系统、浏览器、IP、运营商
+- 资产统计：服务器总价值、月均支出、剩余价值与交易计算
+- 滚动辅助按钮
+- 工具栏按钮为浅蓝填充、选中深蓝样式
 
-### 服务监控
-- 30 天服务可用性监控，按日统计在线/离线/延迟
-- Komari 1.2.6+ 使用支持 raw/rollup 的 `public:queryMetrics`；旧版后端自动回退到 `common:getRecords`
-- 平均延迟计算自动排除无数据的天数
+## 安装
 
-### 其他改进
-- 服务器详情页移除了 GPU 部分（Komari 后端不支持 GPU 数据）
-- 页头站点描述从 Komari 后端设置中获取
-- 干净的代码库，无外部脚本依赖
+从 Releases 下载 zip，在 Komari 管理面板 → 主题管理中上传并启用。
 
-## 安装方法
+或从源码构建：
 
-### 方法一：通过 Komari 管理面板上传
-1. 从 [Releases](https://github.com/BITJEBE/nezha-BITJEBE/releases) 下载最新的 zip 文件
-2. 进入 Komari 管理面板 -> 主题管理
-3. 点击上传并选择 zip 文件
-
-### 方法二：从源码构建
 ```bash
-git clone https://github.com/BITJEBE/nezha-BITJEBE.git
-cd nezha-BITJEBE
 npm install
 npm run build
 ```
-构建产物位于 `dist/` 目录。将 `dist/` 与 `komari-theme.json` 一起打包为 zip 文件，上传至 Komari 即可。
 
-## 配置说明
-
-### 流量限制
-在 Komari 后端按服务器设置：
-- `traffic_limit`：流量上限（字节）
-- `traffic_limit_type`：`sum` | `max` | `min` | `up` | `down`
-
-Agent 的 `--month-rotate n` 控制累计流量在每月第 `n` 天归零。主题里的重置倒计时需通过以下任一方式设置：
-
-- 推荐：在节点 `tags` 中添加 `<TRD:n>`，例如 `<TRD:1>`。
-- 或在主题设置的「流量重置日覆盖」中按 UUID、卡片 ID 或名称配置。
-
-`expired_at` 是套餐到期日期，用于资产剩余价值计算，不是流量重置日。
-
-### 标签
-在 Komari 后端的标签字段中按服务器设置：
-```
-So-net<red>;1Gbps<green>;CN2 GIA<blue>
-```
-- 多个标签以 `;` 分隔
-- 追加 `<颜色>` 指定颜色
-- 未指定颜色的标签自动分配颜色
-
-## 技术栈
-
-- React 19 + TypeScript
-- Vite 6
-- Tailwind CSS 3
-- TanStack React Query
-- Recharts
-- Framer Motion
-- i18next（中文 / 英文）
-
-## 致谢
-
-- 原始主题：[nezha-dash-v1](https://github.com/Akizon77/nezha-dash-v1)，作者 [Akizon77](https://github.com/Akizon77)
-- 监控后端：[Komari Monitor](https://github.com/komari-monitor/komari)
-
-## 贡献者
-
-- [BITJEBE](https://github.com/BITJEBE) - 项目所有者
-- [Claude](https://claude.ai) - AI 辅助开发
-
-## 许可证
-
-Apache License 2.0
+将 `dist/` 与 `komari-theme.json` 一起打包为 zip 上传。
