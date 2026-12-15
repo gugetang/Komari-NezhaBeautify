@@ -49,7 +49,7 @@ export default function ServerCardInline({ now, serverInfo, showLatency }: { now
           <div className={cn("flex items-center justify-center self-start mt-0.5", showFlag ? "min-w-[17px]" : "min-w-0")}>
             {showFlag ? <ServerFlag country_code={country_code} /> : null}
           </div>
-          <div className="relative w-28 flex flex-col">
+          <div className="relative w-28 flex flex-col items-center text-center">
             <p className={cn("break-normal font-bold tracking-tight", showFlag ? "text-xs " : "text-sm")}>{name}</p>
             {parsedData?.billingDataMod && <BillingInfo parsedData={parsedData} />}
           </div>
