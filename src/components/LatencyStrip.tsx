@@ -111,9 +111,9 @@ function Bars({ points, colorFn }: { points: (number | null)[]; colorFn: (v: num
     segs.push(vals.length ? vals.reduce((a, b) => a + b, 0) / vals.length : null)
   }
   return (
-    <div className="flex h-[12px] items-end gap-[2px]">
+    <div className="flex h-[3px] items-center gap-[2px]">
       {segs.map((v, i) => (
-        <div key={i} className="min-w-0 flex-1 rounded-[1px]" style={{ height: "100%", background: colorFn(v) }} />
+        <div key={i} className="min-w-0 flex-1 rounded-[1px]" style={{ height: "3px", background: colorFn(v) }} />
       ))}
     </div>
   )
