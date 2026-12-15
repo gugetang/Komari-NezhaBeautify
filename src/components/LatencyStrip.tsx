@@ -113,7 +113,7 @@ function Bars({ points, colorFn }: { points: (number | null)[]; colorFn: (v: num
   return (
     <div className="flex h-[12px] items-end gap-[2px]">
       {segs.map((v, i) => (
-        <div key={i} className="min-w-0 flex-1 rounded-[1px]" style={{ height: v == null ? "3px" : `${Math.max(25, Math.min(100, v))}%`, background: colorFn(v) }} />
+        <div key={i} className="min-w-0 flex-1 rounded-[1px]" style={{ height: "100%", background: colorFn(v) }} />
       ))}
     </div>
   )
