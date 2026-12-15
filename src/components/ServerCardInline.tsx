@@ -45,8 +45,8 @@ export default function ServerCardInline({ now, serverInfo, showLatency }: { now
         onClick={cardClick}
       >
         <section className={cn("grid items-center gap-2 lg:w-36")} style={{ gridTemplateColumns: "auto auto 1fr" }}>
-          <span className="h-2 w-2 shrink-0 rounded-full bg-green-500 self-center"></span>
-          <div className={cn("flex items-center justify-center", showFlag ? "min-w-[17px]" : "min-w-0")}>
+          <span className="h-2 w-2 shrink-0 rounded-full bg-green-500 self-start mt-1"></span>
+          <div className={cn("flex items-center justify-center self-start mt-0.5", showFlag ? "min-w-[17px]" : "min-w-0")}>
             {showFlag ? <ServerFlag country_code={country_code} /> : null}
           </div>
           <div className="relative w-28 flex flex-col">
@@ -138,8 +138,8 @@ export default function ServerCardInline({ now, serverInfo, showLatency }: { now
       onClick={cardClick}
     >
       <section className={cn("grid items-center gap-2 w-40")} style={{ gridTemplateColumns: "auto auto 1fr" }}>
-        <span className="h-2 w-2 shrink-0 rounded-full bg-red-500 self-center"></span>
-        <div className={cn("flex items-center justify-center", showFlag ? "min-w-[17px]" : "min-w-0")}>
+        <span className="h-2 w-2 shrink-0 rounded-full bg-red-500 self-start mt-1"></span>
+        <div className={cn("flex items-center justify-center self-start mt-0.5", showFlag ? "min-w-[17px]" : "min-w-0")}>
           {showFlag ? <ServerFlag country_code={country_code} /> : null}
         </div>
         <div className="relative flex flex-col items-center lg:items-start">
