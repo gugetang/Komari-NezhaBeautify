@@ -54,7 +54,7 @@ export default function ServerCard({ now, serverInfo, showLatency }: { now: numb
       onClick={cardClick}
     >
       <section
-        className={cn("grid items-center gap-1", {
+        className={cn("flex items-center justify-center gap-1 lg:justify-start", {
           "lg:w-40": !fixedTopServerName,
         })}
         style={{ gridTemplateColumns: "auto auto 1fr" }}
@@ -63,7 +63,7 @@ export default function ServerCard({ now, serverInfo, showLatency }: { now: numb
         <div className={cn("flex items-center justify-center self-start mt-0.5", showFlag ? "min-w-[17px]" : "min-w-0")}>
           {showFlag ? <ServerFlag country_code={country_code} /> : null}
         </div>
-        <div className="relative flex flex-col items-center lg:items-start">
+        <div className="relative flex flex-col">
           <p className={cn("break-normal font-bold tracking-tight", showFlag ? "text-xs " : "text-sm")}>{name}</p>
           <div
             className={cn("block", {
@@ -167,7 +167,7 @@ export default function ServerCard({ now, serverInfo, showLatency }: { now: numb
       onClick={cardClick}
     >
       <section
-        className={cn("grid items-center gap-1", {
+        className={cn("flex items-center justify-center gap-1 lg:justify-start", {
           "lg:w-40": !fixedTopServerName,
         })}
         style={{ gridTemplateColumns: "auto auto 1fr" }}
@@ -176,7 +176,7 @@ export default function ServerCard({ now, serverInfo, showLatency }: { now: numb
         <div className={cn("flex items-center justify-center self-start mt-0.5", showFlag ? "min-w-[17px]" : "min-w-0")}>
           {showFlag ? <ServerFlag country_code={country_code} /> : null}
         </div>
-        <div className="relative flex flex-col items-center lg:items-start">
+        <div className="relative flex flex-col">
           <p className={cn("break-normal font-bold tracking-tight max-w-[108px]", showFlag ? "text-xs" : "text-sm")}>{name}</p>
           <div
             className={cn("block", {
