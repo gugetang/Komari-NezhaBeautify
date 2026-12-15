@@ -103,6 +103,14 @@
                 "help": "开启后在服务器卡片上显示流量使用进度条（需后台配置流量限额）。"
             },
             {
+                "key": "VisitorPopupColor",
+                "name": "访客弹窗颜色",
+                "type": "select",
+                "options": "blue,green,purple,pink,orange,red,cyan,amber",
+                "default": "blue",
+                "help": "访客弹窗的主色调，亮/暗模式自动配套。"
+            },
+            {
                 "key": "ShowAssetCard",
                 "name": "显示资产卡片",
                 "type": "switch",

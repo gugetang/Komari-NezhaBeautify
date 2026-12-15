@@ -12,7 +12,9 @@ export default function Beautify() {
     if (w.__knbBeautify) return
     w.__knbBeautify = true
     const style = document.createElement("style")
-    style.textContent = STYLE
+    const popupColors: Record<string, string> = { blue: "#2563eb", green: "#16a34a", purple: "#9333ea", pink: "#db2777", orange: "#ea580c", red: "#dc2626", cyan: "#0891b2", amber: "#d97706" }
+    const popupColor = popupColors[String(w.VisitorPopupColor || "blue")] || popupColors.blue
+    style.textContent = STYLE + `\n.welcome-bubble { border-color: ${popupColor} !important; }\n.welcome-bubble .bubble-title { color: ${popupColor} !important; }\n`
     document.head.appendChild(style)
     const div = document.createElement("div")
     div.innerHTML = BODY
