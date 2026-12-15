@@ -79,7 +79,7 @@
                 "name": "分组显示顺序",
                 "type": "input",
                 "default": "",
-                "help": "自定义首页分组顺序，All 固定最前。支持逗号/换行分隔或 JSON 数组，例如 香港,日本,美国。未列出的分组会按名称排在后面。"
+                "help": "按填写顺序显示分组，每行或分号分隔一个分组名；未填写的分组排在后面。"
             },
             {
                 "key": "DisableAnimatedMan",
@@ -175,10 +175,10 @@
             },
             {
                 "key": "MultiGroup",
-                "name": "多分组",
+                "name": "分组管理",
                 "type": "switch",
                 "default": true,
-                "help": "开启后节点 group 用分号分隔（如 A;B;C）可同时属于多个分组。"
+                "help": "开启后节点 group 用分号分隔（如 A;B;C）可同时属于多个分组；分组显示顺序在「分组显示顺序」里设置。"
             },
             {
                 "key": "HideIPv4IPv6Tag",
