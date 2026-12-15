@@ -330,11 +330,13 @@ export const fetchServerGroup = async (): Promise<ServerGroupResponse> => {
     throw new Error(kmNodes.error)
   }
   // extract groups
+  const parseGroups = (g: unknown): string[] =>
+    typeof g === "string" ? g.split(/[;；,，/|]/).map((x) => x.trim()).filter(Boolean) : []
   let groups: string[] = []
   Object.entries(kmNodes).forEach(([, value]) => {
-    if (value.group && !groups.includes(value.group)) {
-      groups.push(value.group)
-    }
+    parseGroups(value.group).forEach((g) => {
+      if (!groups.includes(g)) groups.push(g)
+    })
   })
   groups = sortGroupsByThemeOrder(groups)
 
@@ -349,7 +351,7 @@ export const fetchServerGroup = async (): Promise<ServerGroupResponse> => {
           name: group,
         },
         servers: Object.entries(kmNodes)
-          .filter(([, value]) => value.group === group)
+          .filter(([, value]) => parseGroups(value.group).includes(group))
           .map(([key]) => uuidToNumber(key)),
       })),
     ],
