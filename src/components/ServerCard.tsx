@@ -66,7 +66,7 @@ export default function ServerCard({ now, serverInfo, showLatency }: { now: numb
         <div className="relative flex flex-col">
           <p className={cn("break-normal font-bold tracking-tight", showFlag ? "text-xs " : "text-sm")}>{name}</p>
           <div
-            className={cn("hidden lg:block", {
+            className={cn("block", {
               "lg:hidden": fixedTopServerName,
             })}
           >
@@ -74,13 +74,6 @@ export default function ServerCard({ now, serverInfo, showLatency }: { now: numb
           </div>
         </div>
       </section>
-      <div
-        className={cn("flex items-center gap-2 -mt-2 lg:hidden", {
-          "lg:flex": fixedTopServerName,
-        })}
-      >
-        {parsedData?.billingDataMod && <BillingInfo parsedData={parsedData} />}
-      </div>
       <div className="flex flex-col lg:items-start items-center gap-2">
         <section
           className={cn("grid grid-cols-5 items-center gap-3", {
@@ -186,7 +179,7 @@ export default function ServerCard({ now, serverInfo, showLatency }: { now: numb
         <div className="relative flex flex-col">
           <p className={cn("break-normal font-bold tracking-tight max-w-[108px]", showFlag ? "text-xs" : "text-sm")}>{name}</p>
           <div
-            className={cn("hidden lg:block", {
+            className={cn("block", {
               "lg:hidden": fixedTopServerName,
             })}
           >
