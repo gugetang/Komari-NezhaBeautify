@@ -79,7 +79,7 @@
                 "name": "分组显示顺序",
                 "type": "input",
                 "default": "",
-                "help": "每行一个分组名，按序显示。"
+                "help": "每行一个分组名按序显示，留空默认顺序。节点 group 填 A;B;C 同时进三组。"
             },
             {
                 "key": "DisableAnimatedMan",
@@ -172,13 +172,6 @@
                 "options": "line,bars",
                 "default": "line",
                 "help": "line 直线 / bars 柱体。"
-            },
-            {
-                "key": "MultiGroup",
-                "name": "分组管理",
-                "type": "switch",
-                "default": true,
-                "help": "节点 group 框填 A;B;C 同时进三组，顺序见分组显示顺序。"
             },
             {
                 "key": "HideIPv4IPv6Tag",

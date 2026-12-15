@@ -319,7 +319,7 @@ function sortGroupsByThemeOrder(groups: string[]): string[] {
     const ai = orderMap.has(a) ? orderMap.get(a)! : Number.MAX_SAFE_INTEGER
     const bi = orderMap.has(b) ? orderMap.get(b)! : Number.MAX_SAFE_INTEGER
     if (ai !== bi) return ai - bi
-    return a.localeCompare(b)
+    return groups.indexOf(a) - groups.indexOf(b)
   })
 }
 
@@ -332,8 +332,6 @@ export const fetchServerGroup = async (): Promise<ServerGroupResponse> => {
   // extract groups
   const parseGroups = (g: unknown): string[] => {
     if (typeof g !== "string" || !g.trim()) return []
-    const multi = (window as unknown as Record<string, unknown>).MultiGroup
-    if (multi === false || multi === "false") return [g.trim()]
     return g.split(/[;；,，/|]/).map((x) => x.trim()).filter(Boolean)
   }
   let groups: string[] = []
