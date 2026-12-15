@@ -54,7 +54,7 @@ export default function ServerCard({ now, serverInfo, showLatency }: { now: numb
       onClick={cardClick}
     >
       <section
-        className={cn("flex items-center justify-center gap-1 lg:justify-start", {
+        className={cn("flex w-full items-center justify-center gap-2 lg:w-auto lg:justify-start", {
           "lg:w-40": !fixedTopServerName,
         })}
         style={{ gridTemplateColumns: "auto auto 1fr" }}
@@ -167,7 +167,7 @@ export default function ServerCard({ now, serverInfo, showLatency }: { now: numb
       onClick={cardClick}
     >
       <section
-        className={cn("flex items-center justify-center gap-1 lg:justify-start", {
+        className={cn("flex w-full items-center justify-center gap-2 lg:w-auto lg:justify-start", {
           "lg:w-40": !fixedTopServerName,
         })}
         style={{ gridTemplateColumns: "auto auto 1fr" }}
