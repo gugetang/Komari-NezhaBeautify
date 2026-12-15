@@ -330,8 +330,12 @@ export const fetchServerGroup = async (): Promise<ServerGroupResponse> => {
     throw new Error(kmNodes.error)
   }
   // extract groups
-  const parseGroups = (g: unknown): string[] =>
-    typeof g === "string" ? g.split(/[;；,，/|]/).map((x) => x.trim()).filter(Boolean) : []
+  const parseGroups = (g: unknown): string[] => {
+    if (typeof g !== "string" || !g.trim()) return []
+    const multi = (window as unknown as Record<string, unknown>).MultiGroup
+    if (multi === false || multi === "false") return [g.trim()]
+    return g.split(/[;；,，/|]/).map((x) => x.trim()).filter(Boolean)
+  }
   let groups: string[] = []
   Object.entries(kmNodes).forEach(([, value]) => {
     parseGroups(value.group).forEach((g) => {
