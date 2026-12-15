@@ -159,6 +159,13 @@
                 "help": "开启后在服务器卡片底部显示上传和下载总流量。"
             },
             {
+                "key": "ShowDateProgress",
+                "name": "显示日期进度",
+                "type": "switch",
+                "default": true,
+                "help": "开启后在服务器名称下方显示剩余天数进度条。"
+            },
+            {
                 "key": "HideIPv4IPv6Tag",
                 "name": "隐藏IPv4/IPv6标签",
                 "type": "switch",
