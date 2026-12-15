@@ -68,13 +68,6 @@
                 "help": "开启后在首页显示ServiceTracker服务监控面板（30天可用性监控）。"
             },
             {
-                "key": "ForceShowMap",
-                "name": "显示全球地图",
-                "type": "switch",
-                "default": false,
-                "help": "开启后在首页显示服务器全球分布地图。"
-            },
-            {
                 "key": "ForceCardInline",
                 "name": "行内卡片模式",
                 "type": "switch",
@@ -108,21 +101,6 @@
                 "type": "switch",
                 "default": true,
                 "help": "开启后在服务器卡片上显示流量使用进度条（需后台配置流量限额）。"
-            },
-            {
-                "key": "ShowVisitorCapsule",
-                "name": "显示访客胶囊",
-                "type": "switch",
-                "default": false,
-                "help": "开启后在页面底部短暂显示访客 IP、地区和运营商信息。"
-            },
-            {
-                "key": "VisitorCapsuleColor",
-                "name": "访客胶囊颜色",
-                "type": "select",
-                "options": "blue,green,purple,pink,orange,red,cyan,amber",
-                "default": "blue",
-                "help": "访客胶囊的主色调，亮/暗模式自动配套。"
             },
             {
                 "key": "ShowAssetCard",

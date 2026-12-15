@@ -31,7 +31,6 @@ export default function Servers() {
   const { lastMessage, connected } = useWebSocketContext()
   const { status } = useStatus()
   const [showServices, setShowServices] = useState<string>("0")
-  const [showMap, setShowMap] = useState<string>("0")
   const [inline, setInline] = useState<string>("0")
   const [showLatency, setShowLatency] = useState<string>(() => localStorage.getItem("kl-strips-enabled") === "1" ? "1" : "0")
   const containerRef = useRef<HTMLDivElement>(null)
@@ -86,12 +85,6 @@ export default function Servers() {
   }, [])
 
   useEffect(() => {
-    const showMapState = localStorage.getItem("showMap")
-    if (window.ForceShowMap) {
-      setShowMap("1")
-    } else if (showMapState !== null) {
-      setShowMap(showMapState)
-    }
   }, [])
 
   useEffect(() => {
@@ -245,9 +238,6 @@ export default function Servers() {
             onClick={() => document.getElementById("earth-ball")?.click()}
             className={cn(
               "inset-shadow-2xs inset-shadow-white/20 flex cursor-pointer flex-col items-center gap-0 rounded-[50px] bg-blue-100 p-2.5 text-blue-600 transition-all dark:bg-blue-900 dark:text-blue-100",
-              {
-                "inset-shadow-black/20 bg-blue-600 text-white dark:bg-blue-100 dark:text-blue-600": showMap === "1",
-              },
               {
                 "bg-opacity-70 dark:bg-opacity-70": customBackgroundImage,
               },

@@ -6,7 +6,6 @@ declare global {
     CustomMobileBackgroundImage: string
     ForceShowServices: boolean
     ForceCardInline: boolean
-    ForceShowMap: boolean
     ForcePeakCutEnabled: boolean
   }
 }
