@@ -103,7 +103,7 @@ function gradient(points: (number | null)[], colorFn: (v: number | null) => stri
 }
 
 function Bars({ points, colorFn }: { points: (number | null)[]; colorFn: (v: number | null) => string }) {
-  const n = 24
+  const n = typeof window !== "undefined" && window.innerWidth < 768 ? 12 : 24
   const segs: (number | null)[] = []
   for (let i = 0; i < n; i++) {
     const slice = points.slice(Math.floor((i * points.length) / n), Math.floor(((i + 1) * points.length) / n))

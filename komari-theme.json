@@ -167,7 +167,7 @@
             },
             {
                 "key": "LatencyBarStyle",
-                "name": "延迟条样式",
+                "name": "延迟显示样式",
                 "type": "select",
                 "options": "line,bars",
                 "default": "line",
