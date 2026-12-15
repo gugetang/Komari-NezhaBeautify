@@ -23,7 +23,7 @@ function calcResetDays(resetDay?: number): string {
     reset = getMonthlyResetDate(nextMonth, resetDay)
   }
 
-  return Math.ceil((reset.getTime() - now.getTime()) / 86400000) + "日"
+  return Math.ceil((reset.getTime() - now.getTime()) / 86400000) + "天后重置"
 }
 
 function getTypeLabel(type: string): string {
@@ -62,7 +62,7 @@ export default function TrafficBar({ used, limit, resetDay, limitType }: Traffic
   // 根据设置构建要显示的信息项
   const infoItems: string[] = []
   if (showPercent) infoItems.push(`${percentStr}%`)
-  if (showResetDay) infoItems.push(`流量重置: ${resetDays}`)
+  if (showResetDay) infoItems.push(resetDays)
   if (showBillingMode) infoItems.push(`计费: ${getTypeLabel(limitType)}`)
 
   const shouldCycle = infoItems.length > 1
