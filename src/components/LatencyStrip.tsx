@@ -102,6 +102,23 @@ function gradient(points: (number | null)[], colorFn: (v: number | null) => stri
   return `linear-gradient(90deg,${parts.join(",")})`
 }
 
+function Bars({ points, colorFn }: { points: (number | null)[]; colorFn: (v: number | null) => string }) {
+  const n = 24
+  const segs: (number | null)[] = []
+  for (let i = 0; i < n; i++) {
+    const slice = points.slice(Math.floor((i * points.length) / n), Math.floor(((i + 1) * points.length) / n))
+    const vals = slice.filter((v): v is number => v != null)
+    segs.push(vals.length ? vals.reduce((a, b) => a + b, 0) / vals.length : null)
+  }
+  return (
+    <div className="flex h-[12px] items-end gap-[2px]">
+      {segs.map((v, i) => (
+        <div key={i} className="min-w-0 flex-1 rounded-[1px]" style={{ height: v == null ? "3px" : `${Math.max(25, Math.min(100, v))}%`, background: colorFn(v) }} />
+      ))}
+    </div>
+  )
+}
+
 export default function LatencyStrip({ uuid, online }: { uuid?: string; online: boolean }) {
   const [data, setData] = useState<NodeLatency | null>(null)
 
@@ -137,17 +154,25 @@ export default function LatencyStrip({ uuid, online }: { uuid?: string; online: 
                 </span>
                 <b className="text-foreground [font-variant-numeric:tabular-nums]">{lat == null ? "--" : `${Math.round(lat)} ms`}</b>
               </div>
-              <div className="h-[3px] rounded-full" style={{ background: gradient(pts, latencyColor) }} />
+              {(window as unknown as Record<string, unknown>).LatencyBarStyle === "bars" ? (
+                <Bars points={pts} colorFn={latencyColor} />
+              ) : (
+                <div className="h-[3px] rounded-full" style={{ background: gradient(pts, latencyColor) }} />
+              )}
             </div>
             <div className="flex min-w-0 flex-1 flex-col gap-[2px]">
               <div className="flex h-[14px] justify-between gap-[6px] whitespace-nowrap text-[10px] leading-[14px] text-muted-foreground">
                 <span>丢包率</span>
                 <b className="text-foreground [font-variant-numeric:tabular-nums]">{s.loss == null ? "--" : `${s.loss.toFixed(1)}%`}</b>
               </div>
-              <div
-                className="h-[3px] rounded-full"
-                style={{ background: gradient(pts.map((v) => (v == null ? 100 : 0)), lossColor) }}
-              />
+              {(window as unknown as Record<string, unknown>).LatencyBarStyle === "bars" ? (
+                <Bars points={pts.map((v) => (v == null ? 100 : 0))} colorFn={lossColor} />
+              ) : (
+                <div
+                  className="h-[3px] rounded-full"
+                  style={{ background: gradient(pts.map((v) => (v == null ? 100 : 0)), lossColor) }}
+                />
+              )}
             </div>
           </div>
         )

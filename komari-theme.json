@@ -166,6 +166,14 @@
                 "help": "开启后在服务器名称下方显示剩余天数进度条。"
             },
             {
+                "key": "LatencyBarStyle",
+                "name": "延迟条样式",
+                "type": "select",
+                "options": "line,bars",
+                "default": "line",
+                "help": "line 为直线渐变，bars 为柱体分段。"
+            },
+            {
                 "key": "HideIPv4IPv6Tag",
                 "name": "隐藏IPv4/IPv6标签",
                 "type": "switch",
