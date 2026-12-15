@@ -114,6 +114,7 @@ export default function ServerCardInline({ now, serverInfo, showLatency }: { now
               <div className="flex items-center text-xs font-semibold">{formatBytes(net_in_transfer)}</div>
             </div>
           </section>
+          {parsedData?.planDataMod && <PlanInfo parsedData={parsedData} />}
           {traffic_limit > 0 && ![false, "false", 0].includes((window as unknown as Record<string, unknown>).ShowTrafficBar as never) && (
             <TrafficBar
               used={calcTrafficUsed(net_out_transfer, net_in_transfer, traffic_limit_type)}
@@ -123,7 +124,6 @@ export default function ServerCardInline({ now, serverInfo, showLatency }: { now
             />
           )}
           {showLatency && <LatencyStrip uuid={serverInfo.uuid} online={online} />}
-          {parsedData?.planDataMod && <PlanInfo parsedData={parsedData} />}
         </div>
       </Card>
     </section>
