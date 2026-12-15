@@ -63,7 +63,7 @@ export default function ServerCard({ now, serverInfo, showLatency }: { now: numb
         <div className={cn("flex items-center justify-center", showFlag ? "min-w-[17px]" : "min-w-0")}>
           {showFlag ? <ServerFlag country_code={country_code} /> : null}
         </div>
-        <div className="relative flex flex-col">
+        <div className="relative flex flex-col items-center lg:items-start">
           <p className={cn("break-normal font-bold tracking-tight", showFlag ? "text-xs " : "text-sm")}>{name}</p>
           <div
             className={cn("block", {
@@ -176,7 +176,7 @@ export default function ServerCard({ now, serverInfo, showLatency }: { now: numb
         <div className={cn("flex items-center justify-center", showFlag ? "min-w-[17px]" : "min-w-0")}>
           {showFlag ? <ServerFlag country_code={country_code} /> : null}
         </div>
-        <div className="relative flex flex-col">
+        <div className="relative flex flex-col items-center lg:items-start">
           <p className={cn("break-normal font-bold tracking-tight max-w-[108px]", showFlag ? "text-xs" : "text-sm")}>{name}</p>
           <div
             className={cn("block", {
