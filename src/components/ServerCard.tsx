@@ -130,15 +130,6 @@ export default function ServerCard({ now, serverInfo, showLatency }: { now: numb
             </div>
           </div>
         </section>
-        {traffic_limit > 0 && ![false, "false", 0].includes((window as unknown as Record<string, unknown>).ShowTrafficBar as never) && (
-          <TrafficBar
-            used={calcTrafficUsed(net_out_transfer, net_in_transfer, traffic_limit_type)}
-            limit={traffic_limit}
-            resetDay={traffic_reset_day}
-            limitType={traffic_limit_type}
-          />
-        )}
-        {showLatency && <LatencyStrip uuid={serverInfo.uuid} online={online} />}
         {showNetTransfer && (
           <section className={"flex items-center w-full justify-between gap-1"}>
             <Badge
@@ -155,6 +146,15 @@ export default function ServerCard({ now, serverInfo, showLatency }: { now: numb
             </Badge>
           </section>
         )}
+        {traffic_limit > 0 && ![false, "false", 0].includes((window as unknown as Record<string, unknown>).ShowTrafficBar as never) && (
+          <TrafficBar
+            used={calcTrafficUsed(net_out_transfer, net_in_transfer, traffic_limit_type)}
+            limit={traffic_limit}
+            resetDay={traffic_reset_day}
+            limitType={traffic_limit_type}
+          />
+        )}
+        {showLatency && <LatencyStrip uuid={serverInfo.uuid} online={online} />}
         {parsedData?.planDataMod && <PlanInfo parsedData={parsedData} />}
       </div>
     </Card>
