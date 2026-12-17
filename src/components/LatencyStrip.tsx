@@ -3,7 +3,7 @@ import { useEffect, useState } from "react"
 // 延迟/丢包条（与 NezhaLatency 一致）：每地区一行，名称在「延迟」同行前面，
 // 延迟/丢包左右等分，标签 10px 灰、数值加粗右对齐，线条 3px 渐变。
 // 数据：Komari 公开 API public:getPublicPingTasks / public:getPingMetricStats /
-// public:queryMetrics ping.latency_ms（24h 分桶）。
+// public:queryMetrics ping.latency_ms（1h 分桶）。
 
 interface PingStat {
   task_id: number | string
@@ -69,18 +69,18 @@ function loadNode(uuid: string): Promise<NodeLatency> {
   const pending = inflight.get(uuid)
   if (pending) return pending
   const p = Promise.all([
-    rpc<{ stats?: PingStat[] }>("public:getPingMetricStats", { entity_id: uuid, hours: 24, max_points: 240 }).catch(() => ({ stats: [] })),
+    rpc<{ stats?: PingStat[] }>("public:getPingMetricStats", { entity_id: uuid, hours: 1, max_points: 240 }).catch(() => ({ stats: [] })),
     rpc<{ series?: { tags?: Record<string, string>; points?: { value: number | null }[] }[] }>("public:queryMetrics", {
       metric_keys: ["ping.latency_ms"],
       entity_id: uuid,
-      hours: 24,
+      hours: 1,
       max_points: 60,
       aggregation: "avg",
       fill_empty: true,
     }).catch(() => ({ series: [] })),
     loadTasks(),
   ]).then(([statsRes, seriesRes, tasks]) => {
-    // 后端任务顺序（cm、cu、ct）+ 客户端名单：停采的任务立即隐藏，不再等 24h 窗口。
+    // 后端任务顺序（cm、cu、ct）+ 客户端名单：停采的任务立即隐藏，不再等 1h 窗口。
     const order = new Map<string, number>()
     const active = new Set<string>()
     tasks.forEach((t, i) => {
