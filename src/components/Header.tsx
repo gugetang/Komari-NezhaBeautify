@@ -45,8 +45,6 @@ function Header() {
 
   const customDesc = settingData?.data?.config?.site_desc || (window as any).CustomDesc || "Komari Monitor"
 
-  const customMobileBackgroundImage = window.CustomMobileBackgroundImage !== "" ? window.CustomMobileBackgroundImage : undefined
-
   useEffect(() => {
     const link = document.querySelector("link[rel*='icon']") || document.createElement("link")
     // @ts-expect-error set link.type
@@ -113,9 +111,8 @@ function Header() {
             variant="outline"
             size="sm"
             onClick={handleBackgroundToggle}
-            className={cn("rounded-full px-[9px] bg-white dark:bg-black", {
+            className={cn("rounded-full px-[9px] bg-white dark:bg-black hidden sm:block", {
               "bg-white/70 dark:bg-black/70": customBackgroundImage,
-              "hidden sm:block": customMobileBackgroundImage,
             })}
           >
             <ImageMinus className="w-4 h-4" />
