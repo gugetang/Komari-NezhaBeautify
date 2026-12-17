@@ -32,26 +32,42 @@ async function rpc<T>(method: string, params?: Record<string, unknown>): Promise
   return d.result as T
 }
 
-async function loadTasks() {
-  try {
-    const tasks = await rpc<{ interval?: number }[]>("public:getPublicPingTasks")
-    const iv = (tasks || []).map((t) => t.interval).filter((v): v is number => !!v)
-    if (iv.length) refreshMs = Math.max(5000, Math.min(...iv) * 1000)
-  } catch {
-    /* keep default */
-  }
+interface PingTask {
+  id: number | string
+  interval?: number
+  clients?: string[]
 }
-let tasksLoaded = false
+
+// 任务列表（含客户端名单）：所有节点共用，refreshMs 内缓存一次，
+// 既用来过滤已停采的任务，也用来按后端顺序排。
+let tasksCache: { ts: number; tasks: PingTask[] } | null = null
+let tasksInflight: Promise<PingTask[]> | null = null
+
+async function loadTasks(): Promise<PingTask[]> {
+  if (tasksCache && Date.now() - tasksCache.ts < refreshMs) return tasksCache.tasks
+  if (tasksInflight) return tasksInflight
+  tasksInflight = (async () => {
+    try {
+      const tasks = await rpc<PingTask[]>("public:getPublicPingTasks")
+      const list = Array.isArray(tasks) ? tasks : []
+      const iv = list.map((t) => t.interval).filter((v): v is number => !!v)
+      if (iv.length) refreshMs = Math.max(5000, Math.min(...iv) * 1000)
+      tasksCache = { ts: Date.now(), tasks: list }
+      return list
+    } catch {
+      return tasksCache?.tasks || []
+    } finally {
+      tasksInflight = null
+    }
+  })()
+  return tasksInflight
+}
 
 function loadNode(uuid: string): Promise<NodeLatency> {
   const hit = cache.get(uuid)
   if (hit && Date.now() - hit.ts < refreshMs) return Promise.resolve(hit.data)
   const pending = inflight.get(uuid)
   if (pending) return pending
-  if (!tasksLoaded) {
-    tasksLoaded = true
-    void loadTasks()
-  }
   const p = Promise.all([
     rpc<{ stats?: PingStat[] }>("public:getPingMetricStats", { entity_id: uuid, hours: 24, max_points: 240 }).catch(() => ({ stats: [] })),
     rpc<{ series?: { tags?: Record<string, string>; points?: { value: number | null }[] }[] }>("public:queryMetrics", {
@@ -62,12 +78,29 @@ function loadNode(uuid: string): Promise<NodeLatency> {
       aggregation: "avg",
       fill_empty: true,
     }).catch(() => ({ series: [] })),
-  ]).then(([statsRes, seriesRes]) => {
+    loadTasks(),
+  ]).then(([statsRes, seriesRes, tasks]) => {
+    // 后端任务顺序（cm、cu、ct）+ 客户端名单：停采的任务立即隐藏，不再等 24h 窗口。
+    const order = new Map<string, number>()
+    const active = new Set<string>()
+    tasks.forEach((t, i) => {
+      const id = String(t.id)
+      if (!order.has(id)) order.set(id, i)
+      // clients 缺失时视为仍在采（fail-open）；clients 为数组且不含本实例时隐藏。
+      if (!Array.isArray(t.clients) || t.clients.includes(uuid)) active.add(id)
+    })
+    const stats = (statsRes.stats || [])
+      .filter((s) => !order.has(String(s.task_id)) || active.has(String(s.task_id)))
+      .sort((a, b) => {
+        const ao = order.get(String(a.task_id)) ?? Number.MAX_SAFE_INTEGER
+        const bo = order.get(String(b.task_id)) ?? Number.MAX_SAFE_INTEGER
+        return ao - bo
+      })
     const series: Record<string, (number | null)[]> = {}
     for (const s of seriesRes.series || []) {
       series[String(s.tags?.task_id ?? "")] = (s.points || []).map((pt) => pt.value)
     }
-    const data: NodeLatency = { stats: statsRes.stats || [], series }
+    const data: NodeLatency = { stats, series }
     cache.set(uuid, { ts: Date.now(), data })
     inflight.delete(uuid)
     return data
@@ -138,7 +171,7 @@ export default function LatencyStrip({ uuid, online }: { uuid?: string; online: 
   }, [uuid])
 
   if (!uuid || !data?.stats.length) return null
-  const stats = [...data.stats].sort((a, b) => String(a.name).localeCompare(String(b.name)))
+  const stats = data.stats
 
   return (
     <div className="w-full">
