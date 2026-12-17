@@ -188,7 +188,7 @@ function Links() {
   if (!links) return null
 
   return (
-    <div className="flex items-center gap-2 w-fit">
+    <div className="flex flex-wrap items-center gap-2 w-fit">
       {links.map((link, index) => {
         return (
           <a
@@ -196,7 +196,7 @@ function Links() {
             href={link.link}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center gap-1 text-sm font-medium opacity-50 transition-opacity hover:opacity-100"
+            className="flex items-center text-nowrap gap-1 text-sm font-medium opacity-50 transition-opacity hover:opacity-100"
           >
             {link.name}
           </a>
