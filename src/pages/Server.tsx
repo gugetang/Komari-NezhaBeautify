@@ -32,7 +32,12 @@ export default function Servers() {
   const { status } = useStatus()
   const [showServices, setShowServices] = useState<string>("0")
   const [inline, setInline] = useState<string>("0")
-  const [showLatency, setShowLatency] = useState<string>(() => localStorage.getItem("kl-strips-enabled") === "0" ? "0" : "1")
+  // 主题设置开关（默认开）：关掉时延迟/丢包条不显示，前端 B 按钮也隐藏
+  const latencyAllowed = ![false, "false", 0].includes((window as unknown as Record<string, unknown>).ShowLatencyLoss as never)
+  const [showLatency, setShowLatency] = useState<string>(() => {
+    if (!latencyAllowed) return "0"
+    return localStorage.getItem("kl-strips-enabled") === "0" ? "0" : "1"
+  })
   const containerRef = useRef<HTMLDivElement>(null)
   const [settingsOpen, setSettingsOpen] = useState<boolean>(false)
   const [currentGroup, setCurrentGroup] = useState<string>("All")
@@ -247,27 +252,29 @@ export default function Servers() {
               className="size-[13px]"
             />
           </button>
-          <button
-            title={showLatency === "1" ? "延迟显示：开，点击关闭" : "延迟显示：关，点击开启"}
-            onClick={() => {
-              const next = showLatency === "0" ? "1" : "0"
-              setShowLatency(next)
-              localStorage.setItem("kl-strips-enabled", next)
-            }}
-            className={cn(
-              "inset-shadow-2xs inset-shadow-white/20 flex cursor-pointer flex-col items-center gap-0 rounded-[50px] bg-blue-100 p-2.5 text-blue-600 transition-all dark:bg-blue-900 dark:text-blue-100",
-              {
-                "inset-shadow-black/20 bg-blue-600 text-white dark:bg-blue-100 dark:text-blue-600": showLatency === "1",
-              },
-              {
-                "bg-opacity-70 dark:bg-opacity-70": customBackgroundImage,
-              },
-            )}
-          >
-            <ChartBarSquareIcon
-              className="size-[13px]"
-            />
-          </button>
+          {latencyAllowed && (
+            <button
+              title={showLatency === "1" ? "延迟显示：开，点击关闭" : "延迟显示：关，点击开启"}
+              onClick={() => {
+                const next = showLatency === "0" ? "1" : "0"
+                setShowLatency(next)
+                localStorage.setItem("kl-strips-enabled", next)
+              }}
+              className={cn(
+                "inset-shadow-2xs inset-shadow-white/20 flex cursor-pointer flex-col items-center gap-0 rounded-[50px] bg-blue-100 p-2.5 text-blue-600 transition-all dark:bg-blue-900 dark:text-blue-100",
+                {
+                  "inset-shadow-black/20 bg-blue-600 text-white dark:bg-blue-100 dark:text-blue-600": showLatency === "1",
+                },
+                {
+                  "bg-opacity-70 dark:bg-opacity-70": customBackgroundImage,
+                },
+              )}
+            >
+              <ChartBarSquareIcon
+                className="size-[13px]"
+              />
+            </button>
+          )}
           <button
             onClick={() => {
               setInline(inline === "0" ? "1" : "0")

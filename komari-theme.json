@@ -96,13 +96,6 @@
                 "help": "SVG 国旗替代 Emoji。"
             },
             {
-                "key": "ShowTrafficBar",
-                "name": "显示流量进度条",
-                "type": "switch",
-                "default": true,
-                "help": "卡片显示流量条。"
-            },
-            {
                 "key": "VisitorPopupColor",
                 "name": "访客弹窗颜色",
                 "type": "select",
@@ -166,6 +159,41 @@
                 "help": "名称下显示剩余天数条。"
             },
             {
+                "key": "ShowTrafficBar",
+                "name": "显示流量进度",
+                "type": "switch",
+                "default": true,
+                "help": "卡片显示流量条。"
+            },
+            {
+                "key": "TrafficBarShowPercent",
+                "name": "显示百分比",
+                "type": "switch",
+                "default": true,
+                "help": "显示已用百分比。"
+            },
+            {
+                "key": "TrafficBarShowResetDay",
+                "name": "显示流量重置日",
+                "type": "switch",
+                "default": true,
+                "help": "显示重置天数。"
+            },
+            {
+                "key": "TrafficBarShowBillingMode",
+                "name": "显示计费模式",
+                "type": "switch",
+                "default": true,
+                "help": "显示计费模式。"
+            },
+            {
+                "key": "ShowLatencyLoss",
+                "name": "显示延迟/丢包",
+                "type": "switch",
+                "default": true,
+                "help": "卡片显示延迟/丢包条，关掉后前端开关也隐藏。"
+            },
+            {
                 "key": "LatencyBarStyle",
                 "name": "延迟显示样式",
                 "type": "select",
@@ -206,31 +234,6 @@
                 "options": "¥,CNY",
                 "default": "¥",
                 "help": "人民币前缀 ¥ 或 CNY。"
-            },
-            {
-                "name": "流量进度条设置",
-                "type": "title"
-            },
-            {
-                "key": "TrafficBarShowPercent",
-                "name": "显示百分比",
-                "type": "switch",
-                "default": true,
-                "help": "显示已用百分比。"
-            },
-            {
-                "key": "TrafficBarShowResetDay",
-                "name": "显示流量重置日",
-                "type": "switch",
-                "default": true,
-                "help": "显示重置天数。"
-            },
-            {
-                "key": "TrafficBarShowBillingMode",
-                "name": "显示计费模式",
-                "type": "switch",
-                "default": true,
-                "help": "显示计费模式。"
             }
         ]
     }
