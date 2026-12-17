@@ -8,7 +8,7 @@ import { cn } from "@/lib/utils"
 import NumberFlow, { NumberFlowGroup } from "@number-flow/react"
 import { useQuery } from "@tanstack/react-query"
 import { AnimatePresence, m } from "framer-motion"
-import { ImageMinus, LogIn } from "lucide-react"
+import { ImageMinus } from "lucide-react"
 import { DateTime } from "luxon"
 import { useEffect, useState } from "react"
 import { useTranslation } from "react-i18next"
@@ -129,25 +129,6 @@ function Header() {
             <p className="text-muted-foreground">{t("online")}</p>
             <span className="h-2 w-2 rounded-full bg-green-500"></span>
           </Button>
-          <a href="/admin" target="_blank">
-            <Button
-              variant="outline"
-              size="sm"
-              className={cn("rounded-full px-[9px] bg-white dark:bg-black", {
-                "bg-white/70 dark:bg-black/70": customBackgroundImage,
-              })}
-              title={t("login")}
-            >
-              {/* {connected ? onlineCount : <Loader visible={true} />} */}
-              {/* <p className="text-muted-foreground">{connected ? t("online") : t("offline")}</p> */}
-              {/* <span
-              className={cn("h-2 w-2 rounded-full bg-green-500", {
-                "bg-red-500": !connected,
-              })}
-            ></span> */}
-              <LogIn />
-            </Button>
-          </a>
         </section>
       </section>
       <div className="w-full flex justify-between sm:hidden mt-1">
@@ -261,58 +242,20 @@ export function RefreshToast() {
 }
 
 function DashboardLink() {
-  // 登录交给Komari后台处理
-  // const { t } = useTranslation()
-  // const { setNeedReconnect } = useWebSocketContext()
-  // const previousLoginState = useRef<boolean | null>(null)
-  // const {
-  //   data: userData,
-  //   isFetched,
-  //   isLoadingError,
-  //   isError,
-  //   refetch,
-  // } = useQuery({
-  //   queryKey: ["login-user"],
-  //   queryFn: () => fetchLoginUser(),
-  //   refetchOnMount: false,
-  //   refetchOnWindowFocus: true,
-  //   refetchIntervalInBackground: true,
-  //   refetchInterval: 1000 * 30,
-  //   retry: 0,
-  // })
-
-  // const isLogin = isError ? false : userData ? !!userData?.data?.id && !!document.cookie : false
-
-  // if (isLoadingError) {
-  //   previousLoginState.current = isLogin
-  // }
-
-  // useEffect(() => {
-  //   refetch()
-  // }, [document.cookie])
-
-  // useEffect(() => {
-  //   if (isFetched || isError) {
-  //     // 只有当登录状态发生变化时才设置needReconnect
-  //     if (previousLoginState.current !== null && previousLoginState.current !== isLogin) {
-  //       setNeedReconnect(true)
-  //     }
-  //     previousLoginState.current = isLogin
-  //   }
-  // }, [isLogin])
+  // 登录交给 Komari 后台处理，这里只放一个进后台的文字入口
+  const { t } = useTranslation()
 
   return (
-    <></>
-    // <div className="flex items-center gap-2">
-    //   <a
-    //     href={"/dashboard"}
-    //     rel="noopener noreferrer"
-    //     className="flex items-center text-nowrap gap-1 text-sm font-medium opacity-50 transition-opacity hover:opacity-100"
-    //   >
-    //     {!isLogin && t("login")}
-    //     {isLogin && t("dashboard")}
-    //   </a>
-    // </div>
+    <div className="flex items-center gap-2">
+      <a
+        href={"/admin"}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="flex items-center text-nowrap gap-1 text-sm font-medium opacity-50 transition-opacity hover:opacity-100"
+      >
+        {t("dashboard")}
+      </a>
+    </div>
   )
 }
 
