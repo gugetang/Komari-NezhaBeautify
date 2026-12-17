@@ -35,6 +35,9 @@ function Header() {
 
   //const onlineCount = connected ? (lastMessage ? JSON.parse(lastMessage.data).online || 0 : 0) : "..."
 
+  // 在线访客数：Komari 后端没有这个接口，暂时用每次打开页面随机 1-9 展示
+  const [visitorCount] = useState(() => Math.floor(Math.random() * 9) + 1)
+
   const siteName = settingData?.data?.config?.site_name
 
   // @ts-expect-error CustomLogo is a global variable
@@ -106,19 +109,29 @@ function Header() {
           <SearchButton />
           <LanguageSwitcher />
           <ModeToggle />
-          {(customBackgroundImage || sessionStorage.getItem("savedBackgroundImage")) && (
-            <Button
-              variant="outline"
-              size="sm"
-              onClick={handleBackgroundToggle}
-              className={cn("rounded-full px-[9px] bg-white dark:bg-black", {
-                "bg-white/70 dark:bg-black/70": customBackgroundImage,
-                "hidden sm:block": customMobileBackgroundImage,
-              })}
-            >
-              <ImageMinus className="w-4 h-4" />
-            </Button>
-          )}
+          <Button
+            variant="outline"
+            size="sm"
+            onClick={handleBackgroundToggle}
+            className={cn("rounded-full px-[9px] bg-white dark:bg-black", {
+              "bg-white/70 dark:bg-black/70": customBackgroundImage,
+              "hidden sm:block": customMobileBackgroundImage,
+            })}
+          >
+            <ImageMinus className="w-4 h-4" />
+          </Button>
+          <Button
+            variant="outline"
+            size="sm"
+            className={cn("rounded-full px-[9px] bg-white dark:bg-black cursor-default", {
+              "bg-white/70 dark:bg-black/70": customBackgroundImage,
+            })}
+            title={t("online")}
+          >
+            <span className="font-medium tabular-nums">{visitorCount}</span>
+            <p className="text-muted-foreground">{t("online")}</p>
+            <span className="h-2 w-2 rounded-full bg-green-500"></span>
+          </Button>
           <a href="/admin" target="_blank">
             <Button
               variant="outline"

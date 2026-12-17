@@ -3,7 +3,7 @@ import ServerUsageBar from "@/components/ServerUsageBar"
 import LatencyStrip from "@/components/LatencyStrip"
 import TrafficBar from "@/components/TrafficBar"
 import { formatBytes } from "@/lib/format"
-import { GetFontLogoClass, GetOsName, MageMicrosoftWindows } from "@/lib/logo-class"
+import { GetFontLogoClass, GetOsName, GetOsVersion, MageMicrosoftWindows } from "@/lib/logo-class"
 import { cn, calcTrafficUsed, formatNezhaInfo, parsePublicNote } from "@/lib/utils"
 import { NezhaServer } from "@/types/nezha-api"
 import { useTranslation } from "react-i18next"
@@ -21,6 +21,7 @@ export default function ServerCard({ now, serverInfo, showLatency }: { now: numb
     now,
     serverInfo,
   )
+  const osVersion = GetOsVersion(platform)
 
   const cardClick = () => {
     sessionStorage.setItem("fromMainPage", "true")
@@ -81,16 +82,19 @@ export default function ServerCard({ now, serverInfo, showLatency }: { now: numb
         >
           {fixedTopServerName && (
             <div className={"hidden col-span-1 items-center lg:flex lg:flex-row gap-2"}>
-              <div className="text-xs font-semibold">
-                {platform.includes("Windows") ? (
-                  <MageMicrosoftWindows className="size-[10px]" />
-                ) : (
-                  <p className={`fl-${GetFontLogoClass(platform)}`} />
-                )}
-              </div>
-              <div className={"flex w-14 flex-col"}>
+              <div className={"flex w-20 flex-col"}>
                 <p className="text-xs text-muted-foreground">{t("serverCard.system")}</p>
-                <div className="flex items-center text-[10.5px] font-semibold">{platform.includes("Windows") ? "Windows" : GetOsName(platform)}</div>
+                <div className="flex items-center gap-1 text-[10.5px] font-semibold leading-none">
+                  {platform.includes("Windows") ? (
+                    <MageMicrosoftWindows className="size-[10.5px] shrink-0" />
+                  ) : (
+                    <p className={`fl-${GetFontLogoClass(platform)} text-[10.5px] leading-none`} />
+                  )}
+                  <span className="whitespace-nowrap">
+                    {platform.includes("Windows") ? "Windows" : GetOsName(platform)}
+                    {osVersion ? ` ${osVersion}` : ""}
+                  </span>
+                </div>
               </div>
             </div>
           )}

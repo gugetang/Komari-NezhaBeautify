@@ -21,6 +21,21 @@ import { useQuery } from "@tanstack/react-query"
 import { useEffect, useRef, useState } from "react"
 import { useTranslation } from "react-i18next"
 
+// 排序方式中文名（Nezha 风格 pill 显示用，下拉菜单保持英文原样）
+const SORT_TYPE_ZH: Record<string, string> = {
+  default: "默认",
+  name: "名称",
+  uptime: "运行时间",
+  system: "系统",
+  cpu: "CPU",
+  mem: "内存",
+  disk: "磁盘",
+  up: "上传",
+  down: "下载",
+  "up total": "总上传",
+  "down total": "总下载",
+}
+
 export default function Servers() {
   const { t } = useTranslation()
   const { sortType, sortOrder, setSortOrder, setSortType } = useSort()
@@ -309,7 +324,7 @@ export default function Servers() {
                 },
               )}
             >
-              <p className="text-[10px] font-bold whitespace-nowrap">{sortType === "default" ? "Sort" : sortType.toUpperCase()}</p>
+              <p className="text-[10px] font-bold whitespace-nowrap">排序 | {SORT_TYPE_ZH[sortType] ?? sortType}</p>
               {sortOrder === "asc" && sortType !== "default" ? (
                 <ArrowUpIcon className="size-[13px]" />
               ) : sortOrder === "desc" && sortType !== "default" ? (

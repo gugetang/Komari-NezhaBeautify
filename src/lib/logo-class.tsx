@@ -155,6 +155,13 @@ export function GetOsName(platform: string): string {
   return "Linux"
 }
 
+// 从系统字符串里取版本号，例如 "Debian GNU/Linux 13 (trixie)" -> "13"，"Ubuntu 24.04.1 LTS" -> "24.04.1"。
+// 注意不能用 platform_version，那是内核版本（如 6.x），不是系统版本。
+export function GetOsVersion(platform: string): string {
+  const m = (platform || "").match(/\d+(\.\d+)*/)
+  return m ? m[0] : ""
+}
+
 export function MageMicrosoftWindows(props: SVGProps<SVGSVGElement>) {
   return (
     <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24" {...props}>
