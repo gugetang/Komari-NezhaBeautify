@@ -164,11 +164,45 @@ type links = {
   name: string
 }
 
+function parseCustomLinks(customLinks: string | undefined): links[] | null {
+  if (!customLinks) return null
+
+  const tryParse = (text: string): unknown => {
+    try {
+      return JSON.parse(text)
+    } catch {
+      return undefined
+    }
+  }
+
+  // 1. 直接解析（普通 JSON）
+  let parsed: unknown = tryParse(customLinks)
+  // 2. 双重编码：解析结果是字符串时再解析一层
+  if (typeof parsed === "string") parsed = tryParse(parsed)
+  // 3. 带反斜杠的转义 JSON（Nezha 原始文本形式）：先去掉 \" 再解析
+  if (!Array.isArray(parsed)) {
+    parsed = tryParse(customLinks.replace(/\\"/g, '"'))
+    if (typeof parsed === "string") parsed = tryParse(parsed)
+  }
+  if (!Array.isArray(parsed)) return null
+
+  // 4. 数组元素是字符串时再解析一层
+  const items: unknown[] = parsed.every((item) => typeof item === "string")
+    ? parsed.map((item) => tryParse(item as string))
+    : parsed
+
+  return items.filter(
+    (link): link is links =>
+      typeof (link as links)?.link === "string" &&
+      typeof (link as links)?.name === "string",
+  )
+}
+
 function Links() {
   // @ts-expect-error CustomLinks is a global variable
   const customLinks = window.CustomLinks as string
 
-  const links: links[] | null = customLinks ? JSON.parse(customLinks) : null
+  const links = parseCustomLinks(customLinks)
 
   if (!links) return null
 
