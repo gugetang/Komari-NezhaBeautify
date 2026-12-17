@@ -214,26 +214,6 @@
                 "type": "switch",
                 "default": false,
                 "help": "隐藏流量标签。"
-            },
-            {
-                "name": "账单货币设置",
-                "type": "title"
-            },
-            {
-                "key": "DefaultBillingCurrency",
-                "name": "默认账单货币",
-                "type": "select",
-                "options": "跟随后端,CNY,JPY,USD,EUR,HKD,TWD,KRW,SGD,CAD,AUD",
-                "default": "跟随后端",
-                "help": "默认货币。"
-            },
-            {
-                "key": "CnySymbolStyle",
-                "name": "人民币显示风格",
-                "type": "select",
-                "options": "¥,CNY",
-                "default": "¥",
-                "help": "人民币前缀 ¥ 或 CNY。"
             }
         ]
     }

@@ -284,14 +284,10 @@ export interface PublicNoteData {
   planDataMod?: PlanData
 }
 
-// CNY \u663e\u793a\u98ce\u683c:\u00a5 \u89c6\u89c9\u7b80\u6d01,\u4f46\u4e0e JPY \u5171\u7528\u7b26\u53f7\u6709\u6b67\u4e49\u3002\u5f53\u90e8\u7f72\u91cc"\u7edd\u5927\u591a\u6570 CNY + \u5c11\u6570 JPY"
-// \u65f6,\u7528 \u00a5 \u8868\u793a CNY\u3001\u7528 JPY \u6587\u5b57\u6807\u8bb0\u65e5\u5143\u6700\u81ea\u7136(\u6d88\u6b67\u4e49\u8d1f\u62c5\u843d\u5728\u5c11\u6570\u6d3e);\u53cd\u4e4b\u4ea6\u7136\u3002
-// \u9ed8\u8ba4 \u00a5,\u53ef\u5728 komari-theme.json \u7684 CnySymbolStyle \u91cc\u5207\u5230 CNY\u3002
+// CNY 显示风格: ¥ 视觉简洁,但与 JPY 共用符号有歧义。当部署里"绝大多数 CNY + 少数 JPY"
+// 时,用 ¥ 表示 CNY、用 JPY 文字标记日元最自然(消歧义负担落在少数派);反之亦然。
 function getCnyLabel(): string {
-  if (typeof window === "undefined") return "\u00a5"
-  const style = (window as unknown as Record<string, unknown>).CnySymbolStyle
-  const raw = typeof style === "string" ? style.trim().toUpperCase() : ""
-  return raw === "CNY" ? "CNY " : "\u00a5"
+  return "¥"
 }
 
 const STATIC_CURRENCY_LABELS: Record<string, string> = {
@@ -381,31 +377,13 @@ export function formatBillingAmount(amount: string, currency?: string): string {
   return value ? `${label}${value}` : rawAmount
 }
 
-function isFollowBackendCurrency(value?: unknown): boolean {
-  const raw = typeof value === "string" ? value.trim() : ""
-  const normalized = raw.toLowerCase()
-  return (
-    raw === "" ||
-    ["backend", "follow-backend", "follow backend", "auto", "default", "\u8ddf\u968f\u540e\u7aef", "\u4f7f\u7528\u540e\u7aef"].includes(normalized)
-  )
-}
-
-
 export function resolveThemeBillingCurrency(server: any, existingCurrency?: string): string {
-  const win = typeof window === "undefined" ? {} : (window as unknown as Record<string, unknown>) || {}
-
-  // 优先级: tags 内嵌 <CURRENCY> > 主题默认货币 > Komari 后端 currency 字段
+  // 优先级: tags 内嵌 <CURRENCY> > Komari 后端 currency 字段
   // 1) tags 内嵌 <CURRENCY> 元标签——比 JSON 配置易维护,贴近数据
   const tagCurrency = readTagCurrency(server)
   if (tagCurrency) return tagCurrency
 
-  // 2) 主题默认货币
-  const defaultCurrency = win.DefaultBillingCurrency
-  if (!isFollowBackendCurrency(defaultCurrency)) {
-    return normalizeBillingCurrency(defaultCurrency)
-  }
-
-  // 4) Komari 后端 currency 字段
+  // 2) Komari 后端 currency 字段
   return normalizeBillingCurrency(server?.currency) || normalizeBillingCurrency(existingCurrency)
 }
 
